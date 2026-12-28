@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dataset": "GSE52778",
+  "design": "~ cell + dex",
+  "contrast": "trt_vs_untrt",
+  "samples": 8,
+  "genes_input": 63677,
+  "genes_retained": 16139,
+  "genes_adjusted": 15826,
+  "hits_up": 490,
+  "hits_down": 461,
+  "fdr_threshold": 0.05,
+  "abs_lfc_threshold": 1,
+  "scope": "count-level exploratory analysis"
+}
+
