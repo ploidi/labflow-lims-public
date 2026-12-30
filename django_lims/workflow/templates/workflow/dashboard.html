@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabFlow Django | Research workflow</title>
+  <style>
+    :root { font: 16px/1.6 system-ui, sans-serif; color: #172d3a; background: #f3f7f8; }
+    body { margin: 0; }
+    header { background: #153843; color: white; }
+    .bar, main { box-sizing: border-box; max-width: 1080px; margin: auto; padding: 1.2rem 1.6rem; }
+    .bar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    h1, h2, p { margin: 0 0 .65rem; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    h2 { font-size: 1.14rem; }
+    main { padding-block: 2rem; }
+    nav { display: flex; gap: .7rem 1rem; flex-wrap: wrap; margin: 1rem 0; }
+    a { color: #08635f; text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #429982; outline-offset: 3px; }
+    button { background: #f2faf7; color: #183f42; border: 1px solid #d3e8e3; border-radius: .4rem; padding: .35rem .7rem; font: inherit; cursor: pointer; }
+    section { background: #fff; border: 1px solid #d4e1e4; border-radius: .7rem; margin: 1rem 0; padding: 1rem; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .42rem .7rem .42rem 0; border-bottom: 1px solid #e5eef0; }
+    th { color: #345963; font-size: .875rem; }
+  </style>
+</head>
+<body>
+<header><div class="bar">
+  <strong>LabFlow Django</strong>
+  <form method="post" action="{% url 'rest_framework:logout' %}">
+    {% csrf_token %}<button type="submit">Sign out</button>
+  </form>
+</div></header>
+<main>
+  <h1>Research workflow</h1>
+  <p>Samples and assays in the Django prototype.</p>
+  <nav aria-label="Workflow navigation">
+    <a href="{% url 'sample-list' %}">Samples API</a>
+    <a href="{% url 'assay-list' %}">Assays API</a>
+    {% if perms.workflow.view_auditevent %}<a href="{% url 'audit-event-list' %}">Audit API</a>{% endif %}
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administration</a>{% endif %}
+  </nav>
+  <section aria-labelledby="samples">
+    <h2 id="samples">Recent samples</h2>
+    {% if samples %}
+      <table>
+        <thead><tr><th scope="col">Code</th><th scope="col">Type</th><th scope="col">Project</th><th scope="col">Status</th>{% if perms.workflow.change_sample %}<th scope="col">Action</th>{% endif %}</tr></thead>
+        <tbody>{% for sample in samples %}
+          <tr><td><a href="{% url 'sample-detail' sample.id %}">{{ sample.code }}</a></td><td>{{ sample.sample_type }}</td><td>{{ sample.project }}</td><td>{{ sample.get_status_display }}</td>{% if perms.workflow.change_sample %}<td><a href="{% url 'sample-transition' sample.id %}">Change status</a></td>{% endif %}</tr>
+        {% endfor %}</tbody>
+      </table>
+    {% else %}<p>Register a sample in the Samples API.</p>{% endif %}
+  </section>
+  <section aria-labelledby="assays">
+    <h2 id="assays">Recent assays</h2>
+    {% if assays %}
+      <table>
+        <thead><tr><th scope="col">Assay</th><th scope="col">Sample</th><th scope="col">Status</th>{% if perms.workflow.change_assay %}<th scope="col">Action</th>{% endif %}</tr></thead>
+        <tbody>{% for assay in assays %}
+          <tr><td><a href="{% url 'assay-detail' assay.id %}">{{ assay.method }}</a></td><td>{{ assay.sample.code }}</td><td>{{ assay.get_status_display }}</td>{% if perms.workflow.change_assay %}<td><a href="{% url 'assay-transition' assay.id %}">Change status</a></td>{% endif %}</tr>
+        {% endfor %}</tbody>
+      </table>
+    {% else %}<p>Register an assay in the Assays API.</p>{% endif %}
+  </section>
+</main>
+</body>
+</html>

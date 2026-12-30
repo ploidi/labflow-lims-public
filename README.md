@@ -29,6 +29,10 @@ Open http://127.0.0.1:8765. The SQLite database is created locally and is exclud
 
 Open http://127.0.0.1:8000 and /docs for the OpenAPI interface. The default database password is for isolated local demo use only. Set LABFLOW_DB_PASSWORD for your own local configuration.
 
+## Django prototype (independent implementation)
+
+This portfolio branch includes a separate Django 5.2 LTS and Django REST Framework sample/assay workflow with a dedicated SQLite or PostgreSQL database, Django ORM migrations, session authentication, model-level group permissions and transactional audit events. It does not replace the existing FastAPI app or migrate its records. See the [setup guide](django_lims/README.md) and [architecture notes](django_lims/docs/architecture.md). Automated tests and a Docker Compose smoke check are defined in the [Django workflow](.github/workflows/django-lims.yml).
+
 ## Tests
 
     python -m unittest discover -s tests -v
@@ -46,4 +50,4 @@ The demo refuses unexpected Host headers, cross-origin writes, unsupported reque
 
 ## Limitations
 
-Portfolio prototype, not clinical software or production-ready LIMS. No user authentication, RBAC, encryption-at-rest configuration, patient data, regulatory compliance, instrument interfaces, production deployment or immutable audit trail. Do not enter real patient or identifiable information. AI-assisted implementation; claims should reflect demonstrated functionality, not employment or clinical experience.
+Portfolio prototype, not clinical software or production-ready LIMS. The original FastAPI demo has no user authentication or RBAC; the separate Django prototype has session authentication and global model permissions, not project-level authorization. Neither is claimed to provide encryption-at-rest configuration, patient data handling, regulatory compliance, instrument interfaces, production deployment or an immutable audit trail. Do not enter real patient or identifiable information. AI-assisted implementation; claims should reflect demonstrated functionality, not employment or clinical experience.
